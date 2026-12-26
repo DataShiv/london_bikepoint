@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: bikepoint
+    description: "London BikePoint data"
+    database: london_bikepoint
+    schema: default
+    tables:
+      - name: bronze_bikepoint_raw
+        description: "Raw hourly TfL BikePoint snapshots (one row per station)"
+        loaded_at_field: ingested_at_utc
+        freshness:
+          warn_after: { count: 2, period: hour }
+          error_after: { count: 6, period: hour }
